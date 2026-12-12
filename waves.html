@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GAME OVER - مركز صيانة أجهزة بلايستيشن وشاشات</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Orbitron:wght@800;900&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #05070e;
+      font-family: 'Cairo', sans-serif;
+      padding: 20px;
+    }
+
+    .banner {
+      position: relative;
+      width: 100%;
+      max-width: 1024px;
+      aspect-ratio: 16 / 9;
+      background:
+        radial-gradient(circle at 18% 35%, rgba(0, 153, 255, 0.42), transparent 45%),
+        radial-gradient(circle at 82% 35%, rgba(168, 36, 255, 0.45), transparent 45%),
+        radial-gradient(circle at 50% 50%, #091224 0%, #04060c 100%);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 35px rgba(0, 183, 255, 0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 36px;
+      color: #ffffff;
+    }
+
+    /* Decorative PlayStation floating symbols */
+    .ps-shapes {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .shape {
+      position: absolute;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      opacity: 0.75;
+      user-select: none;
+    }
+
+    .shape.cyan {
+      color: #00d2ff;
+      text-shadow: 0 0 12px #00d2ff, 0 0 24px #0088ff;
+    }
+
+    .shape.purple {
+      color: #d946ef;
+      text-shadow: 0 0 12px #d946ef, 0 0 24px #9333ea;
+    }
+
+    /* Main Center Cyber Frame */
+    .main-frame {
+      position: relative;
+      z-index: 2;
+      width: 56%;
+      max-width: 540px;
+      background: linear-gradient(180deg, rgba(8, 14, 28, 0.92) 0%, rgba(5, 9, 18, 0.96) 100%);
+      border: 3px solid #00a8ff;
+      border-radius: 18px;
+      padding: 18px 24px 24px;
+      text-align: center;
+      box-shadow:
+        0 0 22px rgba(0, 168, 255, 0.65),
+        inset 0 0 20px rgba(0, 168, 255, 0.25);
+    }
+
+    .main-frame::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+
+    .logo-game {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(2.4rem, 5.2vw, 4.4rem);
+      font-weight: 900;
+      letter-spacing: 6px;
+      line-height: 1;
+      color: #f8fafc;
+      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.9);
+      direction: ltr;
+    }
+
+    .logo-over {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(2.4rem, 5.2vw, 4.4rem);
+      font-weight: 900;
+      letter-spacing: 5px;
+      line-height: 1.05;
+      color: #0284c7;
+      text-shadow: 0 0 18px rgba(2, 132, 199, 0.8), 0 4px 10px rgba(0, 0, 0, 0.9);
+      direction: ltr;
+      margin-top: 2px;
+    }
+
+    .power-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 0.92em;
+      height: 0.92em;
+    }
+
+    .power-icon svg {
+      width: 100%;
+      height: 100%;
+      stroke: #0284c7;
+      filter: drop-shadow(0 0 8px rgba(2, 132, 199, 0.9));
+    }
+
+    .subtitle {
+      margin-top: 12px;
+      font-size: clamp(0.95rem, 1.75vw, 1.45rem);
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+    }
+
+    .ps-badge {
+      position: absolute;
+      bottom: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #060b16;
+      padding: 2px 14px;
+      border-radius: 20px;
+      border: 1.5px solid #00a8ff;
+      color: #00d2ff;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      box-shadow: 0 0 12px rgba(0, 168, 255, 0.8);
+    }
+
+    /* Middle Games Box */
+    .games-box {
+      position: relative;
+      z-index: 2;
+      width: 34%;
+      max-width: 340px;
+      background: linear-gradient(180deg, rgba(6, 13, 26, 0.94), rgba(4, 8, 16, 0.98));
+      border: 2px solid #0ea5e9;
+      border-radius: 14px;
+      padding: 12px 18px;
+      text-align: center;
+      box-shadow: 0 0 18px rgba(14, 165, 233, 0.5);
+    }
+
+    .games-top {
+      font-size: clamp(0.8rem, 1.3vw, 1.05rem);
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .games-main {
+      font-size: clamp(1.25rem, 2.3vw, 1.95rem);
+      font-weight: 900;
+      color: #00b4ff;
+      text-shadow: 0 0 12px rgba(0, 180, 255, 0.65);
+      line-height: 1.25;
+      margin: 2px 0;
+    }
+
+    .games-consoles {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(0.85rem, 1.4vw, 1.15rem);
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 1px;
+    }
+
+    /* Bottom Contact Bar */
+    .contact-bar {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: linear-gradient(90deg, rgba(5, 11, 22, 0.96), rgba(10, 22, 42, 0.96));
+      border: 2px solid #00a8ff;
+      border-radius: 12px;
+      padding: 8px 26px;
+      box-shadow: 0 0 20px rgba(0, 168, 255, 0.6);
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .contact-bar:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 28px rgba(0, 210, 255, 0.9);
+    }
+
+    .contact-text {
+      font-size: clamp(1.15rem, 2.1vw, 1.75rem);
+      font-weight: 900;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .phone-num {
+      font-family: 'Orbitron', sans-serif;
+      color: #00b4ff;
+      direction: ltr;
+      letter-spacing: 1px;
+      text-shadow: 0 0 10px rgba(0, 180, 255, 0.6);
+    }
+
+    .tools-icon {
+      width: 28px;
+      height: 28px;
+      stroke: #00b4ff;
+      filter: drop-shadow(0 0 6px rgba(0, 180, 255, 0.8));
+    }
+
+    /* Side Hardware Cards (Clean CSS representations of PS4 & PS5) */
+    .side-showcase {
+      position: absolute;
+      top: 14%;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0.9;
+    }
+
+    .side-showcase.left {
+      left: 5%;
+    }
+
+    .side-showcase.right {
+      right: 5%;
+    }
+
+    .console-tag {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      letter-spacing: 1.5px;
+    }
+
+    .console-tag.ps4 {
+      background: rgba(0, 168, 255, 0.15);
+      border: 1px solid #00a8ff;
+      color: #7dd3fc;
+      box-shadow: 0 0 12px rgba(0, 168, 255, 0.4);
+    }
+
+    .console-tag.ps5 {
+      background: rgba(192, 132, 252, 0.15);
+      border: 1px solid #c084fc;
+      color: #f3e8ff;
+      box-shadow: 0 0 12px rgba(192, 132, 252, 0.4);
+    }
+
+    @media (max-width: 768px) {
+      .banner {
+        aspect-ratio: auto;
+        gap: 22px;
+        padding: 24px 16px;
+      }
+      .main-frame {
+        width: 95%;
+      }
+      .games-box {
+        width: 85%;
+      }
+      .side-showcase {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <!-- Floating PlayStation Neon Icons -->
+    <div class="ps-shapes">
+      <span class="shape cyan" style="top: 8%; left: 14%; font-size: 26px; transform: rotate(-15deg);">△</span>
+      <span class="shape cyan" style="top: 10%; left: 22%; font-size: 22px; transform: rotate(25deg);">□</span>
+      <span class="shape cyan" style="top: 20%; left: 23%; font-size: 22px;">○</span>
+      <span class="shape cyan" style="top: 30%; left: 23%; font-size: 22px;">✕</span>
+
+      <span class="shape purple" style="top: 8%; right: 24%; font-size: 24px; transform: rotate(15deg);">△</span>
+      <span class="shape purple" style="top: 10%; right: 17%; font-size: 22px; transform: rotate(-20deg);">□</span>
+      <span class="shape purple" style="top: 19%; right: 22%; font-size: 22px;">✕</span>
+      <span class="shape purple" style="top: 29%; right: 24%; font-size: 22px;">○</span>
+    </div>
+
+    <!-- Side Console Badges -->
+    <div class="side-showcase left">
+      <div class="console-tag ps4">PLAYSTATION 4</div>
+    </div>
+    <div class="side-showcase right">
+      <div class="console-tag ps5">PLAYSTATION 5</div>
+    </div>
+
+    <!-- Main Center Logo & Title -->
+    <header class="main-frame">
+      <div class="logo-game">GAME</div>
+      <div class="logo-over">
+        <span class="power-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v10"></path>
+            <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
+          </svg>
+        </span>
+        <span>VER</span>
+      </div>
+      <h1 class="subtitle">مركز صيانة أجهزة بلايستيشن وشاشات</h1>
+      <div class="ps-badge">PS</div>
+    </header>
+
+    <!-- Middle Games Section -->
+    <section class="games-box">
+      <div class="games-top">متوفر تنزيل</div>
+      <div class="games-main">احدث الالعاب</div>
+      <div class="games-consoles">PS4 و PS5</div>
+    </section>
+
+    <!-- Bottom Contact Info -->
+    <a href="tel:01004161904" class="contact-bar">
+      <span class="contact-text">
+        <span>احمد</span>
+        <span>/</span>
+        <span class="phone-num">01004161904</span>
+      </span>
+      <svg class="tools-icon" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+      </svg>
+    </a>
+  </div>
+</body>
+</html>
